@@ -1,0 +1,4 @@
+/dist/
+/netlify-dist/
+.env
+.env.*

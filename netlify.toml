@@ -1,0 +1,24 @@
+[build]
+  command = "node scripts/build-netlify.mjs"
+  publish = "netlify-dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/muzey"
+  to = "https://hu-tao-wangsheng.copperwave513.chatgpt.site/muzey"
+  status = 302
+
+[[redirects]]
+  from = "/admin"
+  to = "https://hu-tao-wangsheng.copperwave513.chatgpt.site/admin"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

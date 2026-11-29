@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hu Tao haqida o‘zbekcha fan sayt. Hikoya, qobiliyatlar va jang qo‘llanmasi."
+    />
+    <title>Hu Tao — Wangsheng</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="wangsheng.css" />
+    <link rel="stylesheet" href="extras.css" />
+    <link rel="stylesheet" href="polish.css" />
+    <link rel="stylesheet" href="museum.css" />
+    <script src="site.js" defer></script>
+    <script src="explore.js" defer></script>
+    <script src="motion.js" defer></script>
+    <script src="extras.js" defer></script>
+    <link rel="stylesheet" href="/sections.css" />
+    <link rel="stylesheet" href="/guide.css" />
+    <script src="/build-planner.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Asosiy mazmunga o‘tish</a>
+    <header>
+      <a class="brand" href="#top"
+        ><span lang="zh">往<br />生</span><strong>WANGSHENG</strong></a
+      >
+      <nav aria-label="Asosiy menyu">
+        <a href="#hikoya">Arxiv</a><a href="#build">Build</a
+        ><a href="#galereya">Galereya</a
+        ><a class="museum-entry" href="/muzey"
+          ><span aria-hidden="true">◇</span> Muzey</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-landscape" aria-hidden="true"></div>
+        <div class="hero-moon" aria-hidden="true"></div>
+        <div class="hero-art" id="hero-art">
+          <img
+            src="hutao.webp"
+            alt="Hu Tao va uning sharpasi"
+            width="1000"
+            height="823"
+            fetchpriority="high"
+          />
+          <button
+            id="spirit-start"
+            type="button"
+            aria-label="Katta arvohni uyg‘otish"
+            aria-controls="spirit-stage"
+          ></button>
+        </div>
+        <div class="embers" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-location">Liyue · Wangsheng</p>
+          <h1 id="hero-title">Hu <em>Tao</em></h1>
+          <p class="intro">Wangshengning 77-rahbari</p>
+          <div class="hero-meta">
+            <span>✦ Pyro</span><span>Nayza</span
+            ><span aria-label="Besh yulduz">★★★★★</span>
+          </div>
+          <div class="hero-actions">
+            <a class="primary" href="#ovoz"
+              ><span aria-hidden="true">♪</span> Hu Taoni tinglash</a
+            ><a class="hero-jump" href="#fonlar"
+              >Telefon fonlari <span aria-hidden="true">↓</span></a
+            >
+          </div>
+        </div>
+        <span class="hero-seal" aria-hidden="true" lang="zh">胡<br />桃</span>
+      </section>
+      <section id="hikoya" class="paper">
+        <div class="wrap">
+          <div class="section-art archive-intro">
+            <div>
+              <h2>Wangsheng arxivi<span>.</span></h2>
+              <p>Hu Taoning hikoyasi, she’rlari va Liyuedagi aloqalari.</p>
+            </div>
+          </div>
+          <div class="archive">
+            <div
+              class="switch archive-chapters"
+              role="group"
+              aria-label="Arxiv boblari"
+            >
+              <button type="button" data-chapter="0" aria-pressed="true">
+                Wangsheng
+              </button>
+              <button type="button" data-chapter="1" aria-pressed="false">
+                She’rlar
+              </button>
+              <button type="button" data-chapter="2" aria-pressed="false">
+                Liyuedagi aloqalar
+              </button>
+            </div>
+            <div class="archive-panel">
+              <figure class="archive-art">
+                <div class="archive-mat">
+                  <img
+                    id="chapter-image"
+                    src="liyue.webp"
+                    loading="lazy"
+                    alt="Liyue chiroqlar bayrami"
+                  />
+                </div>
+                <figcaption>
+                  <a
+                    id="chapter-credit"
+                    href="https://blog.playstation.com/2021/01/22/genshin-impact-version-1-3-releases-february-3-celebrate-the-new-year-in-teyvat/"
+                    >© HoYoverse / PlayStation Blog</a
+                  >
+                </figcaption>
+              </figure>
+              <div class="archive-copy">
+                <div aria-live="polite">
+                  <h3 id="chapter-title">Wangshengning 77-rahbari</h3>
+                  <p id="chapter-text">
+                    Hu Tao Liyuedagi Wangsheng dafn marosimlari uyini
+                    boshqaradi. U marosimlarni sinchiklab o‘tkazadi va tiriklar
+                    bilan ruhlar olami o‘rtasidagi muvozanatni saqlashga
+                    intiladi.
+                  </p>
+                </div>
+                <details>
+                  <summary>Hikoya topshirig‘i spoylerini ochish</summary>
+                  <p>
+                    Hu Tao sayohatchini tiriklar va marhumlar olami orasidagi
+                    chegaraga olib boradi. U yerda Big G ismli ruh eski
+                    do‘stlari bilan bog‘liq armoni tufayli qolganini bilamiz.
+                  </p>
+                </details>
+                <div class="archive-links">
+                  <a
+                    class="text-link"
+                    href="https://genshin.hoyoverse.com/en/character/liyue?char=3"
+                    >Rasmiy profil ↗</a
+                  >
+                  <a
+                    class="text-link"
+                    href="https://genshin-impact.fandom.com/wiki/Yet_the_Butterfly_Flutters_Away"
+                    >Hikoya topshirig‘i ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <section
+            class="voice-archive"
+            id="ovoz"
+            aria-labelledby="voice-heading"
+          >
+            <h3 id="voice-heading">Hu Taoni tinglash</h3>
+            <div class="voice-list">
+              <article class="voice-line">
+                <button
+                  type="button"
+                  aria-label="Choyga taklif parchasini tinglash"
+                  data-voice="Choyga taklif"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <div>
+                  <h4>Choyga taklif</h4>
+                  <p>«Choy ichgani kelasizmi?»</p>
+                </div>
+                <audio preload="none" src="media/voice-tea.mp3"></audio>
+              </article>
+              <article class="voice-line">
+                <button
+                  type="button"
+                  aria-label="Quyosh va oy parchasini tinglash"
+                  data-voice="Quyosh va oy"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <div>
+                  <h4>Quyosh va oy</h4>
+                  <p>
+                    «Quyosh chiqqanda uning nurida isin. Oy chiqqanda esa oy
+                    nuriga cho‘m!»
+                  </p>
+                </div>
+                <audio preload="none" src="media/voice-break.mp3"></audio>
+              </article>
+              <article class="voice-line">
+                <button
+                  type="button"
+                  aria-label="Xayrli tun parchasini tinglash"
+                  data-voice="Xayrli tun"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <div>
+                  <h4>Xayrli tun</h4>
+                  <p>
+                    «Uyqung keldimi? Dam ol, men bir o‘zim sayr qilib kelaman.»
+                  </p>
+                </div>
+                <audio preload="none" src="media/voice-night.mp3"></audio>
+              </article>
+            </div>
+            <p id="voice-status" role="status" hidden></p>
+            <a
+              class="text-link voice-credit"
+              href="https://genshin-impact.fandom.com/wiki/Hu_Tao/Voice-Overs"
+              >Inglizcha ovoz yozuvlari manbasi ↗</a
+            >
+          </section>
+        </div>
+      </section>
+      <section class="build" id="build">
+        <div class="wrap">
+          <div class="section-art build-intro">
+            <div>
+              <h2>Hu Tao build<span>.</span></h2>
+              <p>Qurol tanla, jamoangni tuz va materiallarni belgilab bor.</p>
+            </div>
+            <img
+              src="hutao.webp"
+              loading="lazy"
+              alt=""
+              width="1000"
+              height="823"
+            />
+          </div>
+          <div class="switch" aria-label="Qurol tanlash">
+            <button type="button" data-build="starter" aria-pressed="true">
+              4★ Dragon’s Bane</button
+            ><button type="button" data-build="premium" aria-pressed="false">
+              5★ Staff of Homa
+            </button>
+          </div>
+          <div class="build-grid">
+            <article aria-live="polite">
+              <small>QUROL</small
+              ><img
+                class="build-piece"
+                id="weapon-art"
+                src="media/build/dragon.png"
+                width="125"
+                height="125"
+                loading="lazy"
+                alt=""
+              />
+              <h3 id="weapon">Dragon’s Bane</h3>
+              <p id="weapon-note">
+                Hydro bilan Vaporize reaksiyasiga asoslangan jamoada ishlaydigan
+                4★ nayza.
+              </p>
+            </article>
+            <article>
+              <small>ARTEFAKT</small>
+              <h3>Crimson Witch of Flames</h3>
+              <p>
+                4 qism. Qum soati uchun HP% yoki Elemental Mastery, qadahga Pyro
+                DMG, tojga CRIT Rate yoki CRIT DMG.
+              </p>
+            </article>
+          </div>
+          <section
+            class="guide-panel team-guide"
+            aria-labelledby="team-heading"
+          >
+            <h3 id="team-heading">Vaporize jamoalari</h3>
+            <div class="switch" aria-label="Jamoani tanlash">
+              <button type="button" data-team="0" aria-pressed="true">
+                Ikki Hydro
+              </button>
+              <button type="button" data-team="1" aria-pressed="false">
+                Hydro + Electro
+              </button>
+            </div>
+            <ol
+              id="rotation"
+              class="rotation-steps"
+              aria-label="Qobiliyatlarni ishlatish tartibi"
+            ></ol>
+            <a class="text-link" href="https://keqingmains.com/hu-tao/"
+              >KQM qo‘llanmasi ↗</a
+            >
+          </section>
+          <section
+            class="guide-panel materials-guide"
+            aria-labelledby="material-heading"
+          >
+            <div class="materials-heading">
+              <div>
+                <h3 id="material-heading">90-darajagacha ko‘tarish</h3>
+                <p>
+                  Qancha yig‘ganingni yoz. Miqdorlar shu brauzerda saqlanadi.
+                </p>
+              </div>
+              <div class="materials-progress">
+                <label for="material-progress" id="material-status"
+                  >0 / 10 tur tayyor</label
+                >
+                <progress id="material-progress" value="0" max="10"></progress>
+              </div>
+            </div>
+            <div id="materials"></div>
+            <p id="material-feedback" role="status" hidden></p>
+            <a
+              class="text-link"
+              href="https://www.prydwen.gg/genshin-impact/characters/hu-tao"
+              >Barcha ko‘tarish talablari ↗</a
+            >
+          </section>
+          <details class="skills-disclosure">
+            <summary>Hu Taoning qobiliyatlari</summary>
+            <div class="skills">
+              <article>
+                <small>ODDIY HUJUM</small>
+                <h3>Secret Spear of Wangsheng</h3>
+                <p>
+                  Hujum tugmasini bosib tur. Hu Tao oldinga otilib, yo‘lidagi
+                  raqiblarga zarba beradi.
+                </p>
+              </article>
+              <article>
+                <small>ELEMENTAL QOBILIYAT</small>
+                <h3>Guide to Afterlife</h3>
+                <p>
+                  Joriy HPning bir qismini sarflab, nayzaga Pyro kuchini beradi.
+                  Hujum kuchi maksimal HPga qarab oshadi.
+                </p>
+              </article>
+              <article>
+                <small>ELEMENTAL PORTLASH</small>
+                <h3>Spirit Soother</h3>
+                <p>
+                  Sharpa bilan atrofdagi raqiblarga Pyro zarbasi beradi va HP
+                  tiklaydi.
+                </p>
+              </article>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="band" id="galereya">
+        <div class="wrap">
+          <div class="section-art gallery-intro">
+            <div>
+              <h2>Galereya<span>.</span></h2>
+              <p>Hu Tao tasvirlari, Liyue manzaralari va telefon fonlari.</p>
+              <a class="secondary" href="#fonlar">Fon rasmlari ↓</a>
+            </div>
+          </div>
+          <div class="switch" aria-label="Galereya filtri">
+            <button type="button" data-filter="all" aria-pressed="true">
+              Hammasi</button
+            ><button type="button" data-filter="character" aria-pressed="false">
+              Hu Tao</button
+            ><button type="button" data-filter="liyue" aria-pressed="false">
+              Liyue</button
+            ><button type="button" data-filter="fan" aria-pressed="false">
+              Fan-art
+            </button>
+          </div>
+          <p class="gallery-count" id="gallery-count" role="status"></p>
+          <div class="gallery-grid" id="gallery-items"></div>
+          <section
+            class="wallpapers"
+            id="fonlar"
+            aria-labelledby="wallpaper-heading"
+          >
+            <h3 id="wallpaper-heading">Telefon fonlari</h3>
+            <div class="wallpaper-grid">
+              <button type="button" data-wallpaper="hu-tao-tunggi-liyue">
+                <img
+                  src="media/hu-tao-tunggi-liyue.webp"
+                  alt=""
+                  loading="lazy"
+                  width="280"
+                  height="498"
+                /><span>Hu Tao · Tunggi Liyue</span>
+              </button>
+              <button type="button" data-wallpaper="hu-tao-cherries-snow">
+                <img
+                  src="media/hu-tao-cherries-snow.webp"
+                  alt=""
+                  loading="lazy"
+                  width="280"
+                  height="498"
+                /><span>Cherries Snow</span>
+              </button>
+              <button type="button" data-wallpaper="liyue-chiroqlari">
+                <img
+                  src="media/liyue-chiroqlari.webp"
+                  alt=""
+                  loading="lazy"
+                  width="280"
+                  height="498"
+                /><span>Liyue chiroqlari</span>
+              </button>
+              <button type="button" data-wallpaper="liyue-bandargohi">
+                <img
+                  src="media/liyue-bandargohi.webp"
+                  alt=""
+                  loading="lazy"
+                  width="280"
+                  height="498"
+                /><span>Liyue bandargohi</span>
+              </button>
+              <button type="button" data-wallpaper="cherries-portret">
+                <img
+                  src="media/cherries-portret.webp"
+                  alt=""
+                  loading="lazy"
+                  width="280"
+                  height="498"
+                /><span>Cherries Snow · portret</span>
+              </button>
+            </div>
+          </section>
+          <section class="video-collection" aria-labelledby="video-heading">
+            <h3 class="video-heading" id="video-heading">Rasmiy videolar</h3>
+            <div class="video-grid">
+              <a
+                href="https://www.youtube.com/watch?v=qrH9vMZBwAk"
+                class="video"
+              >
+                <img src="demo.jpg" loading="lazy" alt="" />
+                <span
+                  ><strong>Let the Living Beware</strong
+                  ><small>Qahramon namoyishi · YouTube ↗</small></span
+                >
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=dc3eD6C6Gbk"
+                class="video"
+              >
+                <img src="teaser.jpg" loading="lazy" alt="" />
+                <span
+                  ><strong>Scared Yet?</strong
+                  ><small>Qahramon tizeri · YouTube ↗</small></span
+                >
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=2dcaQiLBqEo"
+                class="video"
+              >
+                <img src="media/videos/2dcaQiLBqEo.jpg" loading="lazy" alt="" />
+                <span
+                  ><strong>Fragrance in Thaw</strong
+                  ><small>Qobiliyatlar sharhi · YouTube ↗</small></span
+                >
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=C5SHoixaJ80"
+                class="video"
+              >
+                <img src="media/videos/C5SHoixaJ80.jpg" loading="lazy" alt="" />
+                <span
+                  ><strong>Cherries Snow-Laden</strong
+                  ><small>Libos namoyishi · YouTube ↗</small></span
+                >
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=rokRiX3Z9cQ"
+                class="video"
+              >
+                <img src="media/videos/rokRiX3Z9cQ.jpg" loading="lazy" alt="" />
+                <span
+                  ><strong>Cherries Snow-Laden</strong
+                  ><small>Libos tizeri · YouTube ↗</small></span
+                >
+              </a>
+            </div>
+          </section>
+        </div>
+      </section>
+      <details class="quiz wrap" id="test">
+        <summary>Hu Tao viktorinasi</summary>
+        <div class="quiz-card">
+          <p id="quiz-count" class="eyebrow">1 / 3</p>
+          <h3 id="question"></h3>
+          <div id="answers"></div>
+          <p id="feedback" role="status"></p>
+          <button class="primary" id="next" type="button" hidden>
+            Keyingi savol →</button
+          ><noscript>Viktorinani ochish uchun JavaScript kerak.</noscript>
+        </div>
+      </details>
+    </main>
+    <footer>
+      <a class="brand" href="#top"
+        ><span lang="zh">往<br />生</span> WANGSHENG</a
+      >
+      <p>
+        Mustaqil fan sayti · Genshin Impact va rasmiy tasvirlar © HoYoverse.
+      </p>
+      <a class="text-link" href="#top">Yuqoriga ↑</a>
+    </footer>
+    <dialog id="gallery" aria-label="Galereya">
+      <form method="dialog">
+        <button aria-label="Yopish" autofocus>×</button>
+      </form>
+      <figure>
+        <img id="gallery-image" alt="" />
+        <figcaption>
+          <strong id="gallery-title"></strong><span id="gallery-position"></span
+          ><a id="gallery-credit" class="text-link"></a>
+        </figcaption>
+      </figure>
+      <p class="swipe-hint">Rasmni almashtirish uchun suring</p>
+      <div class="gallery-controls">
+        <button type="button" id="previous-art" aria-label="Oldingi rasm">
+          ←</button
+        ><button type="button" id="next-art" aria-label="Keyingi rasm">→</button
+        ><button type="button" id="fullscreen-art">To‘liq ekran</button>
+      </div>
+    </dialog>
+    <dialog id="wallpaper-preview" aria-labelledby="wallpaper-title">
+      <form method="dialog">
+        <button aria-label="Yopish" autofocus>×</button>
+      </form>
+      <img id="wallpaper-image" alt="" />
+      <h3 id="wallpaper-title"></h3>
+      <a id="wallpaper-download" class="primary" download>Yuklab olish ↓</a>
+      <p class="wallpaper-dimensions">1080 × 1920 · JPG</p>
+    </dialog>
+    <svg class="spirit-definitions" aria-hidden="true" width="0" height="0">
+      <defs>
+        <clipPath id="spirit-shape" clipPathUnits="userSpaceOnUse">
+          <path id="spirit-outline" />
+        </clipPath>
+      </defs>
+    </svg>
+    <div class="spirit-stage" id="spirit-stage" hidden>
+      <button
+        type="button"
+        class="spirit-flyer"
+        aria-label="Arvohni yo‘naltirish"
+        aria-describedby="spirit-help"
+      >
+        <svg viewBox="96 119 499 388" aria-hidden="true">
+          <image
+            href="hutao.webp"
+            width="1000"
+            height="823"
+            clip-path="url(#spirit-shape)"
+          />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="spirit-dismiss"
+        aria-label="Arvohni Hu Tao yoniga qaytarish"
+      >
+        ×
+      </button>
+      <p id="spirit-help" class="spirit-sr">
+        Arvohni sudrab yoki strelka tugmalari bilan yo‘naltiring. Escape tugmasi
+        uni qaytaradi.
+      </p>
+    </div>
+    <script src="spirit.js" defer></script>
+    <script src="polish.js" defer></script>
+  </body>
+</html>

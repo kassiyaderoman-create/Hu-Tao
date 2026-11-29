@@ -1,0 +1,163 @@
+:root {
+  --page-edge: max(6vw, calc((100vw - 1220px) / 2));
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #17111bed;
+  backdrop-filter: blur(12px);
+  padding-inline: var(--page-edge);
+}
+nav a[aria-current="location"] {
+  color: #ffe0b8;
+}
+nav a[aria-current="location"]::after {
+  scale: 1 1;
+}
+html {
+  scroll-padding-top: 78px;
+}
+.hero-location {
+  margin-bottom: 10px;
+}
+.hero-art {
+  rotate: var(--tao-lean, 0deg);
+  transition: rotate 0.25s linear;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 17px;
+}
+.hero-actions .primary {
+  gap: 8px;
+}
+.hero-jump {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffe0bd;
+  font-size: 0.87rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#spirit-start:hover,
+#spirit-start:focus-visible {
+  box-shadow: 0 0 20px #ffc5896b;
+}
+.voice-line {
+  border-color: #8e59494d;
+  border-radius: 9px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.voice-line button {
+  transition: box-shadow 0.2s;
+}
+.voice-line.is-playing button {
+  box-shadow: 0 0 0 4px #84353d35;
+}
+#galereya {
+  background:
+    radial-gradient(ellipse at 77% 20%, #4023326e, transparent 61%), #19131d;
+}
+.gallery-grid button,
+.wallpaper-grid button,
+.video {
+  border-radius: 9px;
+}
+.gallery-grid button:focus-visible,
+.wallpaper-grid button:focus-visible {
+  border-color: var(--gold);
+}
+.gallery-grid img {
+  aspect-ratio: 4/3.85;
+}
+.wallpapers {
+  padding-top: 20px;
+  border-top: 1px solid #b5836d45;
+}
+.wallpapers h3,
+.video-heading {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+.wallpaper-grid img {
+  transition: filter 0.22s;
+}
+.wallpaper-grid button:hover img {
+  filter: brightness(1.15);
+}
+#wallpaper-preview {
+  background: radial-gradient(ellipse at 50% 35%, #552c3c, #251923 74%);
+  border-color: #bd806c;
+}
+.spirit-flyer svg {
+  transform: scaleX(var(--spirit-facing, 1));
+  transition: transform 0.2s ease-in-out;
+}
+.spirit-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 70% 24% 70% 24%;
+  background: #ffd8a1;
+  box-shadow: 0 0 8px 2px #f67f5d;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  header {
+    padding-inline: 4vw;
+    backdrop-filter: none;
+  }
+  html {
+    scroll-padding-top: 70px;
+  }
+  .hero {
+    padding-bottom: 24px;
+  }
+  .hero-art {
+    margin-bottom: -18%;
+  }
+  .hero-copy {
+    padding-inline: 1vw;
+  }
+  .hero-actions {
+    gap: 6px 13px;
+  }
+  .hero-actions .primary {
+    padding-inline: 10px;
+  }
+  .hero-jump {
+    font-size: 0.81rem;
+  }
+  .voice-line {
+    align-items: center;
+    padding: 8px 10px;
+  }
+  #galereya .wrap {
+    padding-top: 34px;
+  }
+  .gallery-grid strong,
+  .gallery-grid small {
+    margin-inline: 8px;
+  }
+  .wallpaper-grid span {
+    min-height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art,
+  .spirit-flyer svg {
+    transition: none;
+  }
+  .spirit-dot {
+    display: none;
+  }
+}
