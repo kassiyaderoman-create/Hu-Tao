@@ -5,9 +5,22 @@ document.querySelector("#spirit-outline").setAttribute("d", outline);
 
 const art = document.querySelector("#hero-art");
 const trigger = document.querySelector("#spirit-start");
+const spiritAction = document.querySelector("[data-spirit-trigger]");
+let lastSpiritTrigger = trigger;
 const stage = document.querySelector(".spirit-stage");
 const flyer = stage.querySelector(".spirit-flyer");
 const dismiss = stage.querySelector(".spirit-dismiss");
+const lantern = document.querySelector("#lantern-switch");
+const portrait = lantern.closest(".hero-window");
+const secret = stage.querySelector(".spirit-secret");
+const gallerySection = document.querySelector("#galereya");
+const spiritSecrets = [
+  "Hu Tao: Chiroq yoqsang, arvoh ham mehmon bo‘ladi!",
+  "Hu Tao: Men she’r boshlayman, arvoh qofiyasini topadi.",
+  "Hu Tao: Liyue chiroqlarini sanab bo‘lguncha men yana bir she’r yozaman.",
+];
+let secretIndex = 0;
+let dragged = false;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 let position = { x: 0, y: 0 };
@@ -130,15 +143,16 @@ function tick(now) {
       }
     }
   }
-  nextTarget = requestAnimationFrame(tick);
+  if (!motion.matches) nextTarget = requestAnimationFrame(tick);
 }
 
-function wake() {
+function wake(event) {
   if (!stage.hidden) {
     goal = null;
     steerUntil = 0;
     return;
   }
+  lastSpiritTrigger = event.currentTarget;
   const image = art.querySelector("img").getBoundingClientRect();
   stage.hidden = false;
   flightArea = bounds();
@@ -153,6 +167,7 @@ function wake() {
   steerUntil = 0;
   render();
   trigger.setAttribute("aria-expanded", "true");
+  spiritAction.setAttribute("aria-expanded", "true");
   if (!motion.matches) {
     art.animate(
       [
@@ -165,7 +180,7 @@ function wake() {
     );
   }
   flyer.focus({ preventScroll: true, focusVisible: false });
-  nextTarget = requestAnimationFrame(tick);
+  if (!motion.matches) nextTarget = requestAnimationFrame(tick);
 }
 
 function hide() {
@@ -173,19 +188,52 @@ function hide() {
     flyer.releasePointerCapture(drag.id);
   drag = null;
   stage.hidden = true;
+  secret.hidden = true;
+  secret.textContent = "";
   cancelAnimationFrame(nextTarget);
   art.style.removeProperty("--tao-lean");
   trigger.setAttribute("aria-expanded", "false");
-  const rect = trigger.getBoundingClientRect();
+  spiritAction.setAttribute("aria-expanded", "false");
+  const rect = lastSpiritTrigger.getBoundingClientRect();
   if (rect.bottom > 0 && rect.top < innerHeight)
-    trigger.focus({ preventScroll: true });
+    lastSpiritTrigger.focus({ preventScroll: true });
 }
 
 trigger.setAttribute("aria-expanded", "false");
 trigger.addEventListener("click", wake);
+spiritAction.addEventListener("click", wake);
+lantern.hidden = false;
+lantern.addEventListener("click", (event) => {
+  const lit = lantern.getAttribute("aria-pressed") !== "true";
+  lantern.setAttribute("aria-pressed", String(lit));
+  lantern.querySelector("span").textContent = lit
+    ? "Chiroqni o‘chirish"
+    : "Chiroqni yoqish";
+  portrait.classList.toggle("lantern-lit", lit);
+  if (lit) wake(event);
+  else if (lastSpiritTrigger === lantern && !stage.hidden) hide();
+});
+motion.addEventListener("change", () => {
+  cancelAnimationFrame(nextTarget);
+  if (!stage.hidden && !motion.matches) {
+    previous = 0;
+    nextTarget = requestAnimationFrame(tick);
+  }
+});
+flyer.addEventListener("click", (event) => {
+  if (event.detail && dragged) return;
+  const galleryTop = gallerySection.getBoundingClientRect();
+  const insideGallery =
+    galleryTop.top < innerHeight / 2 && galleryTop.bottom > innerHeight / 2;
+  secret.hidden = false;
+  secret.textContent = insideGallery
+    ? "Hu Tao: Bu rasmlardan birida arvohim yashirinib olgan. Topa olasanmi?"
+    : spiritSecrets[secretIndex++ % spiritSecrets.length];
+});
 dismiss.addEventListener("click", hide);
 flyer.addEventListener("pointerdown", (event) => {
   if (!event.isPrimary || event.button !== 0) return;
+  dragged = false;
   drag = {
     id: event.pointerId,
     x: event.clientX - position.x,
@@ -208,6 +256,7 @@ function releaseSpirit(event) {
   if (drag?.id !== event.pointerId) return;
   const dx = event.clientX - drag.startX;
   const dy = event.clientY - drag.startY;
+  dragged = Math.hypot(dx, dy) >= 12;
   const flick = event.type === "pointerup" && Math.hypot(dx, dy) >= 18;
   drag = null;
   steerUntil = 0;

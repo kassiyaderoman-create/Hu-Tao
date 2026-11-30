@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wangsheng muzeyi</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/museum.css" />
+    <script src="/museum.js" defer></script>
+    <script src="/exhibitions.js" defer></script>
+    <script src="/voices.js" defer></script>
+  </head>
+  <body class="museum-page">
+    <header class="museum-nav">
+      <a class="brand" href="/"
+        ><span lang="zh">往<br />生</span>WANGSHENG</a
+      >
+      <div class="museum-nav-links">
+        <a href="/">Bosh sahifa</a>
+      </div>
+    </header>
+    <main>
+      <section class="museum-banner museum-arrival">
+        <div>
+          <h1>Wangsheng <em>muzeyi</em></h1>
+          <p>
+            Liyue portidan Hu Taoning ovoz arxivigacha. Har zalda Wangsheng
+            hikoyasining boshqa bir qismi bor.
+          </p>
+          <a class="primary museum-entrance" href="#museum-gate"
+            >Muzeyga kirish ↓</a
+          >
+        </div>
+        <div class="museum-lights" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+      <section
+        class="museum-panel museum-gate"
+        id="museum-gate"
+        aria-labelledby="gate-title"
+      >
+        <h2 id="gate-title">Muzeyga kirish</h2>
+        <ol class="museum-steps" aria-label="Kirish tartibi">
+          <li>So‘rov yubor</li>
+          <li>Tasdiqni kut</li>
+        </ol>
+        <p id="gate-state" role="status">Kirish holati tekshirilmoqda…</p>
+        <button
+          id="refresh-museum-status"
+          class="secondary"
+          type="button"
+          hidden
+        >
+          Tasdiqni tekshirish
+        </button>
+        <form id="museum-request" hidden>
+          <label
+            >Isming<input
+              name="name"
+              autocomplete="given-name"
+              minlength="2"
+              maxlength="60"
+              required
+          /></label>
+          <label
+            >Muzeyning kirish kodi<input
+              name="code"
+              type="password"
+              minlength="8"
+              maxlength="64"
+              autocomplete="off"
+              required
+          /></label>
+          <p class="field-note">Kodni muzey administratoridan olasan.</p>
+          <button class="primary" type="submit">So‘rov yuborish</button>
+        </form>
+      </section>
+      <section
+        class="museum-panel"
+        id="museum-rooms"
+        aria-labelledby="room-heading"
+        hidden
+      >
+        <div class="museum-title-row">
+          <h2 id="room-heading">Ko‘rgazma zallari</h2>
+        </div>
+        <label class="room-search"
+          >Zal qidirish<input
+            id="room-search"
+            type="search"
+            placeholder="Masalan, Liyue"
+            autocomplete="off"
+        /></label>
+        <p id="room-search-status" role="status"></p>
+        <div class="museum-room-grid" id="room-list"></div>
+      </section>
+      <section
+        class="museum-panel museum-preview"
+        aria-labelledby="preview-heading"
+      >
+        <h2 id="preview-heading">Muzeyda nimalar bor?</h2>
+        <div class="museum-preview-grid">
+          <article>
+            <img
+              src="/liyue.webp"
+              alt=""
+              loading="lazy"
+              width="1600"
+              height="900"
+            />
+            <div>
+              <h3>Liyue oqshomi</h3>
+              <p>Chiroqlar bayrami va tun cho‘kkan bandargoh manzaralari.</p>
+            </div>
+          </article>
+          <article>
+            <img
+              src="/cherries.webp"
+              alt=""
+              loading="lazy"
+              width="1074"
+              height="995"
+            />
+            <div>
+              <h3>Hu Tao portretlari</h3>
+              <p>Cherries Snow libosi, obrazlar va muxlislar ko‘rgazmalari.</p>
+            </div>
+          </article>
+          <article>
+            <img src="/teaser.jpg" alt="" loading="lazy" />
+            <div>
+              <h3>Ovoz va kino xonasi</h3>
+              <p>
+                To‘rt tildagi ovoz yozuvlari, rasmiy tizerlar va libos
+                namoyishlari.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section
+        class="museum-panel museum-visit"
+        aria-labelledby="visit-heading"
+      >
+        <h2 id="visit-heading">Tashrif tartibi</h2>
+        <ol>
+          <li>
+            <strong>Isming va kodni yoz.</strong> Muzey kodini administratordan
+            olasan.
+          </li>
+          <li>
+            <strong>Tasdiqni kut.</strong> So‘rov holati shu sahifada
+            yangilanadi.
+          </li>
+          <li>
+            <strong>Zallarni och.</strong> Tasdiq so‘rov jo‘natilgan brauzerda
+            ishlaydi.
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="museum-end">
+      <p>Mustaqil Hu Tao fan sayti · Genshin Impact © HoYoverse</p>
+      <a href="/">Wangsheng bosh sahifasi</a>
+    </footer>
+    <dialog id="room-view" aria-labelledby="room-title">
+      <form method="dialog"><button aria-label="Yopish">×</button></form>
+      <img id="room-image" alt="" />
+      <h2 id="room-title"></h2>
+      <p id="room-note"></p>
+      <div id="room-actions"></div>
+      <div id="museum-videos" hidden>
+        <a href="https://www.youtube.com/watch?v=qrH9vMZBwAk"
+          ><img src="/demo.jpg" alt="" loading="lazy" />Let the Living Beware
+          ↗</a
+        >
+        <a href="https://www.youtube.com/watch?v=dc3eD6C6Gbk"
+          ><img src="/teaser.jpg" alt="" loading="lazy" />Scared Yet? ↗</a
+        >
+        <a href="https://www.youtube.com/watch?v=2dcaQiLBqEo"
+          ><img
+            src="/media/videos/2dcaQiLBqEo.jpg"
+            alt=""
+            loading="lazy"
+          />Fragrance in Thaw · qobiliyatlar sharhi ↗</a
+        >
+        <a href="https://www.youtube.com/watch?v=C5SHoixaJ80"
+          ><img
+            src="/media/videos/C5SHoixaJ80.jpg"
+            alt=""
+            loading="lazy"
+          />Cherries Snow-Laden · libos namoyishi ↗</a
+        >
+        <a href="https://www.youtube.com/watch?v=rokRiX3Z9cQ"
+          ><img
+            src="/media/videos/rokRiX3Z9cQ.jpg"
+            alt=""
+            loading="lazy"
+          />Cherries Snow-Laden · libos tizeri ↗</a
+        >
+      </div>
+    </dialog>
+    <dialog id="exhibit-view" aria-labelledby="exhibit-title">
+      <form method="dialog"><button aria-label="Yopish">×</button></form>
+      <h2 id="exhibit-title"></h2>
+      <p id="exhibit-description"></p>
+      <p id="exhibit-view-status" role="status"></p>
+      <div id="exhibit-grid"></div>
+      <button type="button" class="secondary" id="exhibit-more" hidden>
+        Yana ko‘rsatish
+      </button>
+    </dialog>
+    <dialog id="exhibit-lightbox" aria-labelledby="lightbox-caption">
+      <form method="dialog"><button aria-label="Yopish">×</button></form>
+      <figure>
+        <img id="lightbox-image" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+      <div id="lightbox-action"></div>
+      <div class="lightbox-controls">
+        <button
+          type="button"
+          class="secondary"
+          id="lightbox-previous"
+          aria-label="Oldingi rasm"
+        >
+          ←</button
+        ><span id="lightbox-count" aria-live="polite"></span
+        ><button
+          type="button"
+          class="secondary"
+          id="lightbox-next"
+          aria-label="Keyingi rasm"
+        >
+          →
+        </button>
+      </div>
+    </dialog>
+    <dialog id="voice-hall" aria-labelledby="voice-title">
+      <form method="dialog"><button aria-label="Yopish">×</button></form>
+      <div class="voice-hall-top">
+        <h2 id="voice-title">Hu Tao ovoz arxivi</h2>
+        <div class="voice-filters">
+          <label
+            >Ovoz tili<select id="voice-language">
+              <option value="en">Inglizcha</option>
+              <option value="ja">Yaponcha</option>
+              <option value="zh">Xitoycha</option>
+              <option value="ko">Koreyscha</option>
+            </select></label
+          >
+          <label
+            >Toifa<select id="voice-category">
+              <option value="">Barchasi</option>
+            </select></label
+          >
+          <label
+            >Yozuv qidirish<input
+              type="search"
+              id="voice-query"
+              placeholder="Masalan, Tanishuv"
+          /></label>
+        </div>
+        <p id="voice-results" role="status"></p>
+      </div>
+      <ol id="voice-tracks"></ol>
+      <button type="button" class="secondary" id="voice-more" hidden>
+        Yana yozuvlar
+      </button>
+      <div id="voice-player" hidden>
+        <strong id="voice-playing"></strong
+        ><audio id="voice-audio" controls preload="none"></audio>
+        <p id="voice-error" role="status" hidden>
+          Ovoz ochilmadi.
+          <a
+            id="voice-source"
+            href="https://genshin-impact.fandom.com/wiki/Hu_Tao/Voice-Overs"
+            >Manbadan ko‘rish ↗</a
+          >
+        </p>
+      </div>
+      <a
+        class="text-link"
+        href="https://genshin-impact.fandom.com/wiki/Hu_Tao/Voice-Overs"
+        >Ovoz yozuvlari manbasi ↗</a
+      >
+    </dialog>
+  </body>
+</html>

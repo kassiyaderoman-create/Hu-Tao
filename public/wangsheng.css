@@ -187,8 +187,7 @@ nav a:focus-visible::after {
 }
 .primary,
 .secondary,
-.switch button,
-.arena-controls button {
+.switch button {
   transition:
     background 0.2s,
     border-color 0.2s,
@@ -199,8 +198,7 @@ nav a:focus-visible::after {
   border-color: #ffad88;
   color: #301719;
 }
-.primary:hover,
-.arena-controls button:enabled:hover {
+.primary:hover {
   transform: translateY(-2px);
 }
 .wrap {
@@ -240,49 +238,6 @@ h2 {
 .band {
   background: #19131d;
   border-color: #d2907038;
-}
-#mashq {
-  background: radial-gradient(ellipse at 69% 43%, #341b2b, #18131d 60%);
-}
-.arena {
-  align-items: center;
-  gap: clamp(20px, 5vw, 70px);
-}
-.arena-board {
-  background: #1a141f;
-  border-color: #c389705e;
-}
-.practice-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 138px;
-  overflow: hidden;
-  margin-top: 10px;
-  background: radial-gradient(ellipse, #63314665, transparent 67%);
-}
-.practice-target {
-  margin: 0;
-  width: 81px;
-  position: relative;
-  transition:
-    background 0.25s,
-    box-shadow 0.25s;
-}
-.practice-target::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-  border: 1px dashed #eaa17b6a;
-  border-radius: 50%;
-}
-[data-phase="active"] .practice-target::after {
-  animation: ring 6s linear infinite;
-}
-@keyframes ring {
-  to {
-    rotate: 360deg;
-  }
 }
 .slash {
   position: absolute;

@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795932000000,
+      "tag": "0000_museum",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795932000001,
+      "tag": "0001_exhibitions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795932000002,
+      "tag": "0002_hidden_halls",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795932000003,
+      "tag": "0003_museum_admins",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795932000004,
+      "tag": "0004_museum_admin_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795932000005,
+      "tag": "0005_museum_admin_password",
+      "breakpoints": true
+    }
+  ]
+}

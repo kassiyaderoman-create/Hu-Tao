@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wangsheng · Admin paroli</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/museum.css" />
+    <script src="/admin-lock.js" defer></script>
+  </head>
+  <body class="museum-page admin-login">
+    <header class="museum-nav">
+      <a class="brand" href="/"
+        ><span lang="zh">往<br />生</span>WANGSHENG</a
+      ><a href="/muzey">← Muzey</a>
+    </header>
+    <main class="museum-panel admin-login-card" aria-labelledby="admin-login-title">
+      <h1 id="admin-login-title">Admin paneliga kirish</h1>
+      <form id="admin-unlock" action="/api/museum/admin/unlock" method="post">
+        <label
+          >Admin paroli<input
+            name="code"
+            type="password"
+            autocomplete="current-password"
+            maxlength="64"
+            required
+        /></label>
+        <button class="primary" type="submit">Panelni ochish</button>
+      </form>
+      <p id="admin-unlock-status" role="status"></p>
+    </main>
+  </body>
+</html>

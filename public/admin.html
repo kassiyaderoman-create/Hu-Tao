@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wangsheng · Admin</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/museum.css" />
+    <script src="/museum.js" defer></script>
+    <script src="/exhibitions.js" defer></script>
+    <script src="/admin-settings.js" defer></script>
+  </head>
+  <body class="museum-page">
+    <header class="museum-nav">
+      <a class="brand" href="/"
+        ><span lang="zh">往<br />生</span>WANGSHENG</a
+      ><a href="/muzey">← Muzey</a>
+    </header>
+    <main class="museum-panel admin-page">
+      <h1>Muzey boshqaruvi</h1>
+      <form
+        id="admin-key-logout"
+        action="/api/museum/admin/logout"
+        method="post"
+      >
+        <button type="submit" class="secondary">Admin panelidan chiqish</button>
+        <p id="admin-key-logout-status" role="status"></p>
+      </form>
+      <div class="admin-shortcuts" aria-label="Admin bo‘limlari">
+        <a href="#exhibit-admin">Zallar va rasmlar</a
+        ><a href="#access-requests">Tashrifchi so‘rovlari</a
+        ><a href="#visitor-code">Tashrifchi kodi</a
+        ><a href="#admin-security">Admin paroli</a>
+      </div>
+      <section class="admin-requests" id="access-requests">
+        <div class="museum-title-row">
+          <h2>Tashrifchi so‘rovlari</h2>
+          <button class="secondary" id="refresh-requests" type="button">
+            Yangilash
+          </button>
+        </div>
+        <p id="request-counts"></p>
+        <div class="request-filters">
+          <label
+            >Ism yoki so‘rov raqami<input id="request-search" type="search"
+          /></label>
+          <label
+            >Holati<select id="request-filter">
+              <option value="">Hammasi</option>
+              <option value="pending">Kutilmoqda</option>
+              <option value="approved">Tasdiqlangan</option>
+              <option value="denied">Rad etilgan</option>
+              <option value="revoked">Kirish yopilgan</option>
+            </select></label
+          >
+        </div>
+        <p id="admin-status" role="status">So‘rovlar yuklanmoqda…</p>
+        <div id="request-list"></div>
+      </section>
+      <section class="admin-requests" id="exhibit-admin">
+        <h2>Zallar va rasmlar</h2>
+        <p id="hall-guide">
+          Zal nomini yozib saqla. Keyin rasmlarni yuklab, zalni tashrifchilarga
+          ochasan.
+        </p>
+        <label
+          >Qaysi zalni boshqarasan?<select id="hall-select">
+            <option value="">Yangi zal yaratish</option>
+          </select></label
+        >
+        <form id="hall-form">
+          <label>Zal nomi<input name="title" required maxlength="70" /></label>
+          <label
+            >Tavsif<textarea
+              name="description"
+              maxlength="350"
+              rows="3"
+            ></textarea>
+          </label>
+          <label
+            >Rasmlarning ramkasi<select name="frame">
+              <option value="gold">Oltin</option>
+              <option value="ink">To‘q olcha</option>
+              <option value="ivory">Suyakrang</option>
+            </select></label
+          >
+          <button type="submit" class="primary">Zalni saqlash</button>
+        </form>
+        <p id="exhibit-status" role="status"></p>
+        <div id="hall-archive" hidden>
+          <p id="archive-state" role="status"></p>
+          <button
+            type="button"
+            class="secondary"
+            id="hall-archive-toggle"
+          ></button>
+        </div>
+        <div id="hall-tools" hidden>
+          <h3>Rasmlarni qo‘shish</h3>
+          <form id="image-upload">
+            <label
+              >Rasmlar<input
+                name="images"
+                type="file"
+                multiple
+                accept="image/*,.heic,.heif,.tif,.tiff"
+                required
+            /></label>
+            <p class="field-note">
+              Bir nechta rasmni birdan tanlashing mumkin. Har biri 12 MB gacha.
+            </p>
+            <details class="field-note">
+              <summary>Qaysi formatlar ishlaydi?</summary>
+              <p>
+                JPG, PNG, GIF, WebP, AVIF, BMP va ICO. HEIC, TIFF yoki SVG
+                faylini brauzering ocha olsa, sayt uni yuklash uchun o‘giradi.
+              </p>
+            </details>
+            <button class="primary" type="submit">Rasmlarni yuklash</button>
+          </form>
+          <p id="upload-status" role="status"></p>
+          <ul id="exhibit-upload-errors" hidden></ul>
+          <div id="hall-images"></div>
+          <button type="button" class="secondary" id="hall-more" hidden>
+            Yana rasmlar
+          </button>
+          <div class="hall-visibility">
+            <h3>Tashrifchilar uchun</h3>
+            <p id="hall-state"></p>
+            <button type="button" class="secondary" id="hall-publish"></button>
+          </div>
+        </div>
+      </section>
+      <section class="admin-code" id="visitor-code">
+        <h2>Tashrifchi kodi</h2>
+        <p>
+          Muzeyga so‘rov yuboradigan muxlislarga shu kodni berasan. Admin paneli
+          o‘z kodi bilan ochiladi.
+        </p>
+        <p id="code-state"></p>
+        <form id="admin-code">
+          <label
+            >Yangi kod<input
+              name="code"
+              type="password"
+              minlength="8"
+              maxlength="64"
+              autocomplete="new-password"
+              required /></label
+          ><button class="primary" type="submit">Kodni saqlash</button>
+        </form>
+      </section>
+      <section class="admin-code" id="admin-security">
+        <h2>Admin parolini o‘zgartirish</h2>
+        <p>Parol yangilangach, barcha ochiq admin seanslari yopiladi.</p>
+        <form id="admin-password-form">
+          <label
+            >Hozirgi parol<input
+              name="current"
+              type="password"
+              maxlength="64"
+              autocomplete="current-password"
+              required
+          /></label>
+          <label
+            >Yangi parol<input
+              name="password"
+              type="password"
+              minlength="12"
+              maxlength="64"
+              autocomplete="new-password"
+              required
+          /></label>
+          <label
+            >Yangi parolni takrorla<input
+              name="confirmation"
+              type="password"
+              minlength="12"
+              maxlength="64"
+              autocomplete="new-password"
+              required
+          /></label>
+          <button type="submit" class="primary">Parolni saqlash</button>
+        </form>
+        <p id="admin-password-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

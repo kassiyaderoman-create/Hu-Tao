@@ -116,7 +116,7 @@ const galleryCount = document.querySelector("#gallery-count");
 const galleryPosition = document.querySelector("#gallery-position");
 let filtered = pictures;
 let activePicture = 0;
-function showPicture(index) {
+function showPicture(index, direction = 0) {
   activePicture = (index + filtered.length) % filtered.length;
   const current = filtered[activePicture];
   galleryImage.src = current.image;
@@ -127,10 +127,10 @@ function showPicture(index) {
     galleryImage.getAnimations().forEach((animation) => animation.cancel());
     galleryImage.animate(
       [
-        { opacity: 0.42, transform: "scale(0.98)" },
-        { opacity: 1, transform: "scale(1)" },
+        { opacity: 0.35, transform: `translateX(${direction * 24}px)` },
+        { opacity: 1, transform: "translateX(0)" },
       ],
-      { duration: 240, easing: "ease-out" },
+      { duration: 280, easing: "ease-out" },
     );
   }
   galleryCredit.href = current.url;
@@ -146,6 +146,11 @@ function renderGallery(filter) {
   const cards = filtered.map((picture, index) => {
     const button = document.createElement("button");
     button.type = "button";
+    button.classList.toggle(
+      "gallery-feature",
+      index === 0 && filtered.length > 2,
+    );
+    button.dataset.artType = picture.type;
     const image = document.createElement("img");
     image.src = picture.image;
     image.alt = "";
@@ -157,7 +162,10 @@ function renderGallery(filter) {
     const frame = document.createElement("span");
     frame.className = "gallery-art";
     frame.append(image);
-    button.append(frame, title, credit);
+    const caption = document.createElement("span");
+    caption.className = "gallery-caption";
+    caption.append(title, credit);
+    button.append(frame, caption);
     button.addEventListener("click", () => {
       showPicture(index);
       galleryDialog.showModal();
@@ -183,16 +191,40 @@ function renderGallery(filter) {
     });
   }
 }
+document
+  .querySelector("[data-gallery-cover]")
+  .addEventListener("click", (event) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    const cover = event.currentTarget.getAttribute("href");
+    let index = filtered.findIndex((picture) => picture.image === cover);
+    if (index === -1) {
+      document.querySelector('[data-filter="all"]').click();
+      index = filtered.findIndex((picture) => picture.image === cover);
+    }
+    showPicture(index);
+    galleryDialog.showModal();
+  });
+
 choices("filter", renderGallery);
 renderGallery("all");
-document.querySelector("#previous-art").onclick = () =>
-  showPicture(activePicture - 1);
-document.querySelector("#next-art").onclick = () =>
-  showPicture(activePicture + 1);
+function stepPicture(direction) {
+  if (filtered.length > 1) showPicture(activePicture + direction, direction);
+}
+
+document.querySelector("#previous-art").onclick = () => stepPicture(-1);
+document.querySelector("#next-art").onclick = () => stepPicture(1);
 galleryDialog.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
-    showPicture(activePicture + (event.key === "ArrowLeft" ? -1 : 1));
+    stepPicture(event.key === "ArrowLeft" ? -1 : 1);
   }
 });
 const fullscreen = document.querySelector("#fullscreen-art");
@@ -241,7 +273,7 @@ galleryImage.addEventListener(
       filtered.length > 1 &&
       Math.abs(horizontal) > Math.max(38, Math.abs(vertical) * 1.5)
     ) {
-      showPicture(activePicture + (horizontal < 0 ? 1 : -1));
+      stepPicture(horizontal < 0 ? 1 : -1);
     }
   },
   { passive: true },

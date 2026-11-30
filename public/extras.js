@@ -38,6 +38,36 @@ voiceLines.forEach((line) => {
 const wallpaperPreview = document.querySelector("#wallpaper-preview");
 const wallpaperImage = document.querySelector("#wallpaper-image");
 const wallpaperDownload = document.querySelector("#wallpaper-download");
+const wallpaperLock = document.querySelector("#wallpaper-lock");
+const wallpaperClock = document.querySelector("#wallpaper-clock");
+function setWallpaperLock(enabled) {
+  wallpaperLock.setAttribute("aria-pressed", String(enabled));
+  wallpaperPreview.classList.toggle("is-lock-preview", enabled);
+  wallpaperLock.textContent = enabled
+    ? "Oddiy rasmni ko‘rish"
+    : "Qulf ekranida ko‘rish";
+  if (!enabled) return;
+  const now = new Date();
+  wallpaperClock.querySelector("strong").textContent = new Intl.DateTimeFormat(
+    "uz-UZ",
+    {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    },
+  ).format(now);
+  wallpaperClock.querySelector("small").textContent = new Intl.DateTimeFormat(
+    "uz-UZ",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    },
+  ).format(now);
+}
+wallpaperLock.addEventListener("click", () => {
+  setWallpaperLock(wallpaperLock.getAttribute("aria-pressed") !== "true");
+});
 document.querySelectorAll("[data-wallpaper]").forEach((button) => {
   button.addEventListener("click", () => {
     const title = button.querySelector("span").textContent;
@@ -47,6 +77,7 @@ document.querySelectorAll("[data-wallpaper]").forEach((button) => {
     document.querySelector("#wallpaper-title").textContent = title;
     wallpaperDownload.href = path;
     wallpaperDownload.download = `${button.dataset.wallpaper}.jpg`;
+    setWallpaperLock(false);
     wallpaperPreview.showModal();
   });
 });

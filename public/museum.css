@@ -696,3 +696,260 @@ header .museum-entry span {
 #archive-state:empty {
   display: none;
 }
+
+.museum-page {
+  background: #191520;
+}
+
+.museum-page .museum-nav {
+  background: #f6ead8;
+  color: #412530;
+}
+
+.museum-arrival {
+  min-height: clamp(395px, 82svh, 760px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  padding-block: clamp(58px, 11vw, 150px);
+  background:
+    linear-gradient(0deg, #191520 0%, #1f1629ab 44%, #21172b38 100%),
+    url("/liyue.webp") center 56% / cover;
+}
+
+.museum-arrival h1 {
+  max-width: 12ch;
+  margin: 0 0 0.25em;
+  line-height: 0.96;
+}
+
+.museum-arrival p {
+  max-width: 42ch;
+  color: #ffe6c9;
+}
+
+.museum-entrance {
+  margin-top: 12px;
+}
+
+.museum-arrival .museum-lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.museum-lights i {
+  position: absolute;
+  inset: 31% auto auto 16%;
+  width: 11px;
+  aspect-ratio: 3 / 4;
+  border-radius: 34%;
+  background: #ffd18a;
+  box-shadow:
+    0 0 12px 4px #fd955c9c,
+    0 0 36px 10px #d26d4752;
+  animation: museum-light-rise 6s ease-in-out 2 alternate both;
+}
+
+.museum-lights i:nth-child(2) {
+  inset: 47% auto auto 42%;
+  animation-delay: -2s;
+}
+.museum-lights i:nth-child(3) {
+  inset: 23% auto auto 74%;
+  animation-delay: -3s;
+}
+.museum-lights i:nth-child(4) {
+  inset: 53% auto auto 87%;
+  animation-delay: -1s;
+}
+
+@keyframes museum-light-rise {
+  from {
+    translate: 0 0;
+    opacity: 0.55;
+  }
+  to {
+    translate: 9px -24px;
+    opacity: 1;
+  }
+}
+
+#museum-gate {
+  width: min(89vw, 700px);
+  margin: clamp(20px, 5vw, 62px) auto;
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid #d29a6966;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 100% 0, #57334a, #2a1e2d 72%);
+  box-shadow: 0 18px 38px #100d17a3;
+}
+
+#museum-gate h2 {
+  margin-top: 4px;
+}
+
+.museum-preview,
+.museum-visit {
+  margin-block: clamp(32px, 6vw, 76px);
+}
+
+.museum-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.museum-preview-grid article {
+  overflow: hidden;
+  border: 1px solid #e4a47b57;
+  border-radius: 13px;
+  background: #312430;
+}
+
+.museum-preview-grid img {
+  width: 100%;
+  height: clamp(145px, 20vw, 275px);
+  object-fit: cover;
+  background: #42263d;
+}
+
+.museum-preview-grid article:nth-child(2) img {
+  object-fit: contain;
+}
+
+.museum-preview-grid article > div {
+  padding: 14px 17px;
+}
+.museum-preview-grid h3,
+.museum-preview-grid p {
+  margin: 0;
+}
+.museum-preview-grid p {
+  color: #e8c7b8;
+  margin-top: 5px;
+}
+
+.museum-visit ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.museum-visit li {
+  border-top: 1px solid #f2b98c70;
+  padding: 14px 5px;
+  color: #e7cbbc;
+}
+
+.museum-visit strong {
+  display: block;
+  color: #fff0d5;
+}
+
+.museum-page .museum-end {
+  padding: 24px max(6vw, calc((100vw - 1220px) / 2));
+  background: #2d1f2b;
+}
+
+.admin-page .request-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+
+.request-filters select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1px solid #b48271a1;
+  border-radius: 6px;
+  background: #251c2b;
+  color: #ffe8cf;
+  min-height: 44px;
+  padding-inline: 10px;
+  font: inherit;
+}
+
+#request-counts {
+  color: #ffcca8;
+}
+#request-list .request-row {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+  .museum-preview-grid,
+  .museum-visit ol,
+  .admin-page .request-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .museum-preview-grid img {
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-lights i {
+    animation: none;
+  }
+}
+
+/* Keep the sign-in heading independent of the front page's display type. */
+.admin-login {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 24%, #463045, transparent 58%),
+    #191520;
+}
+
+.admin-login .museum-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.admin-login .museum-nav > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.admin-login-card {
+  width: min(calc(100% - 32px), 500px);
+  margin: clamp(24px, 9vh, 96px) auto 32px;
+  padding: clamp(18px, 5vw, 38px);
+  border: 1px solid #d29a6973;
+  border-radius: 16px;
+  background: #2b202d;
+  box-shadow: 0 18px 44px #100d1759;
+}
+
+.admin-login-card h1 {
+  margin: 0 0 21px;
+  color: #fff0d9;
+  font-size: clamp(1.85rem, 5.5vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.04em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.admin-login-card input {
+  min-width: 0;
+}
+
+.admin-login-card #admin-unlock-status {
+  margin: 12px 0 0;
+  color: #ffd1b0;
+}
+
+.admin-login-card #admin-unlock-status:empty {
+  display: none;
+}
